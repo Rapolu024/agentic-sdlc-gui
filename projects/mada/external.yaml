@@ -1,0 +1,17 @@
+# Use with: python3 main.py start ../MADA --config projects/mada/external.yaml
+# Input paths are relative to the MADA checkout, not this configuration file.
+name: MADA existing repository
+goal: Review the MADA blueprint and scope a clinician-facing synthetic patient-intake research feature for approval.
+inputs:
+  - README.md
+constraints:
+  - Treat this as a research prototype using synthetic data only.
+  - Read the existing README, identify ambiguities and propose testable requirements.
+  - Do not diagnose, prescribe, triage, or claim clinical validation.
+  - Do not invent undocumented implementation status or medical performance.
+  - All code remains a proposed candidate for human review.
+  - Use Python and standard-library unittest tests for the scoped feature.
+synthetic_only: true
+max_revisions: 2
+model: qwen3.5
+approval: phase

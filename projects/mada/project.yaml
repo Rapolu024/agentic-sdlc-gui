@@ -1,0 +1,15 @@
+name: MADA synthetic intake prototype
+goal: Build a Python symptom and duration intake component for a clinician-facing research demo.
+inputs:
+  - README.md
+  - cases.json
+constraints:
+  - Synthetic data only. No real patient records or identifiers.
+  - Extract facts without diagnosing, triaging or prescribing.
+  - Unknown duration must remain unknown; preserve explicit negation.
+  - No external network calls or autonomous medical recommendations.
+  - Implement a pure Python function and standard-library unittest tests.
+synthetic_only: true
+max_revisions: 2
+model: qwen3.5
+approval: phase

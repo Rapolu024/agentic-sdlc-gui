@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic SDLC</title><meta name="csrf-token" content="__CSRF_TOKEN__"><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script></head>
+<body>
+<header class="topbar"><div class="brand"><div class="mark" aria-hidden="true">A<span>.</span></div><div><h1>Agentic SDLC</h1><p>Local GUI · human-gated</p></div></div><div class="top-right"><span class="connection"><i id="connection-dot"></i><span id="connection">Connecting</span></span><span class="privacy">Local only · Ollama</span></div></header>
+<main>
+<section class="intro"><div><span class="eyebrow">RUN OVERVIEW</span><h2 id="project">No workflow selected</h2><p id="run-meta">Waiting for workflow data</p></div><div class="run-control"><label for="run-select">Workflow run</label><select id="run-select"><option value="">No runs found</option></select><button id="refresh" type="button">Refresh</button></div></section>
+<div id="error-banner" class="notice error" role="alert" hidden></div>
+<div id="notice" class="notice" role="status">Start a workflow below, or select an existing run.</div>
+<section class="panel controls" aria-label="Workflow controls">
+  <div class="panel-heading"><h3>Start a workflow</h3><span class="badge">Local models only</span></div>
+  <div class="controls-body">
+    <label>Project folder path<input id="project-path" type="text" placeholder="projects/mada" autocomplete="off"></label>
+    <label>Config path (optional)<input id="config-path" type="text" placeholder="projects/mada/external.yaml" autocomplete="off"></label>
+    <div class="button-row">
+      <button id="preset-mada" type="button">Use projects/mada</button>
+      <button id="preset-template" type="button">Use projects/template</button>
+      <button id="start-run" type="button" class="primary">Start workflow</button>
+    </div>
+    <p class="muted">Paste any project folder path — no YAML needed, agents work from its README (plus docs). The run stops at the first human gate.</p>
+  </div>
+  <div class="panel-heading"><h3>Human decision</h3><span id="decision-state" class="badge">No run selected</span></div>
+  <div class="controls-body">
+    <label>Decision note (required)<textarea id="decision-note" rows="2" placeholder="What did you review?"></textarea></label>
+    <label id="accept-untested-row" class="checkbox" hidden><input id="accept-untested" type="checkbox"> Accept untested prototype (testing gate, no test execution)</label>
+    <div class="button-row">
+      <button id="decide-approve" type="button" class="primary">Approve</button>
+      <button id="decide-revise" type="button">Revise</button>
+      <button id="decide-reject" type="button" class="danger">Reject</button>
+      <button id="decide-restart" type="button">Restart development</button>
+    </div>
+    <div class="button-row">
+      <button id="run-test" type="button">Run Docker tests</button>
+      <button id="resume-run" type="button">Resume</button>
+      <button id="download-report" type="button">Download report</button>
+    </div>
+    <label>Export destination (new folder)<input id="export-path" type="text" placeholder="./candidate" autocomplete="off"></label>
+    <div class="button-row"><button id="export-run" type="button">Export approved files</button></div>
+  </div>
+</section>
+<div class="overview">
+  <article class="active panel"><div class="panel-heading"><h3>Current activity</h3><span id="status" class="badge">Idle</span></div><div class="activity-body"><div class="activity-icon" aria-hidden="true">↗</div><div><h2 id="active-role">Waiting for a run</h2><p id="active-detail">Agent activity appears here as the workflow advances.</p></div></div><div class="activity-footer"><div><span>Elapsed</span><strong id="elapsed">—</strong></div><div><span>Model</span><strong id="active-model">—</strong></div><div><span>Current revision</span><strong id="revision">—</strong></div></div></article>
+  <article class="panel metrics"><div><span>Approved stages</span><strong id="approved">0 <small>/ 6</small></strong><progress id="progress" value="0" max="6"></progress></div><div><span>Model calls</span><strong id="calls">0</strong><small>Completed successfully</small></div><div><span>Generated tokens</span><strong id="tokens">—</strong><small>Recorded Ollama responses</small></div><div><span>Generation speed</span><strong id="speed">—</strong><small>Latest measured call</small></div></article>
+</div>
+<section class="section panel live-feed">
+<div class="panel-heading"><h3>Live execution feed</h3><span class="badge" id="live-status">Idle</span></div>
+<div class="live-body"><p id="live-message">Waiting for a workflow process to start.</p>
+<div class="live-metrics"><div><span>Response characters</span><strong id="live-chars">—</strong></div><div><span>Received chunks</span><strong id="live-chunks">—</strong></div><div><span>Context window</span><strong id="live-context">—</strong></div></div>
+<div id="live-preview-box" hidden><h4>Unvalidated response preview</h4><pre id="live-preview"></pre><p class="muted">Latest 4,000 characters, cleared after the call. Not an approved artifact.</p></div>
+<p id="live-hint" class="muted">For synthetic, non-sensitive projects, set SDLC_LIVE_PREVIEW=1 in .env to see incoming response text.</p></div>
+</section>
+<section class="section"><div class="section-head"><h3>SDLC stages</h3><span>Select a stage to inspect its output</span></div><div class="stages" id="stages"></div></section>
+<div class="workspace">
+  <article class="panel detail"><div class="panel-heading"><h3 id="detail-title">Stage details</h3><span id="detail-badge" class="badge">Select stage</span></div><div id="stage-content" class="detail-content"><p class="empty">Approved requirements, specifications, code and reviews appear here.</p></div></article>
+  <aside class="panel timeline"><div class="panel-heading"><h3>Activity log</h3><select id="event-filter" aria-label="Filter activity"><option value="all">All activity</option><option value="agent">Agent calls</option><option value="checkpoint">Checkpoints</option><option value="failure">Failures</option></select></div><div id="timeline" class="timeline-list"><p class="empty">No events yet.</p></div></aside>
+</div>
+<section class="section"><div class="section-head"><h3>Learning and review findings</h3><span id="finding-count">0 findings</span></div><div id="findings" class="panel findings"><p class="empty">Findings will appear after an independent review.</p></div></section>
+<footer>Local GUI over the workflow SQLite database. Models run only via local Ollama; every stage still needs your decision.</footer>
+</main></body></html>

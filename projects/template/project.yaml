@@ -1,0 +1,11 @@
+name: Example project
+goal: Build a function that validates a task title.
+inputs: [README.md]
+constraints:
+  - Python standard library only.
+  - Reject empty and whitespace-only titles.
+  - Use unittest for tests.
+synthetic_only: true
+max_revisions: 2
+model: qwen3.5
+approval: phase
